@@ -1,4 +1,4 @@
-```python
+
 from datetime import datetime, timezone
 
 import jwt
@@ -812,4 +812,3 @@ def get_admin_stats(
         "pending_pickup_requests": pending_requests,
         "accepted_pickup_requests": accepted_requests
     }
-```
