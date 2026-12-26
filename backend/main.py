@@ -1,4 +1,4 @@
-
+```python
 from datetime import datetime, timezone
 
 import jwt
@@ -63,7 +63,8 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
-        "http://127.0.0.1:5173"
+        "http://127.0.0.1:5173",
+        "https://foodloop-frontend-6l8h.onrender.com"
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -811,3 +812,4 @@ def get_admin_stats(
         "pending_pickup_requests": pending_requests,
         "accepted_pickup_requests": accepted_requests
     }
+```
