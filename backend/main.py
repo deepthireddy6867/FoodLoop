@@ -167,6 +167,14 @@ def register_user(
     db: Session = Depends(get_db)
 ):
 
+    # SECURITY: Only donors and NGOs can register publicly
+    if user.role not in ("donor", "ngo"):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Invalid registration role"
+        )
+
+    # CHECK EXISTING EMAIL
     existing_email = db.query(models.User).filter(
         models.User.email == str(user.email).lower()
     ).first()
@@ -177,6 +185,7 @@ def register_user(
             detail="Email already registered"
         )
 
+    # CHECK EXISTING PHONE
     existing_phone = db.query(models.User).filter(
         models.User.phone == user.phone
     ).first()
@@ -187,8 +196,10 @@ def register_user(
             detail="Phone number already registered"
         )
 
+    # HASH PASSWORD
     hashed_password = hash_password(user.password)
 
+    # CREATE NEW USER
     new_user = models.User(
         full_name=user.full_name,
         email=str(user.email).lower(),
