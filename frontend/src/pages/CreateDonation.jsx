@@ -1,4 +1,4 @@
-
+import API_URL from '../config';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import './CreateDonation.css';
@@ -82,7 +82,7 @@ function CreateDonation() {
     setMessage('');
 
     try {
-      const response = await fetch('http://127.0.0.1:8000/donations', {
+      const response = await fetch(`${API_URL}/donations`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import LogoutButton from '../LogoutButton';
 import './DonorDashboard.css';
 
-const API_URL = 'http://127.0.0.1:8000';
+import API_URL from '../config';
 
 function DonorDashboard() {
   const [donations, setDonations] = useState([]);
